@@ -1,0 +1,229 @@
+/*
+  Адаптивные стили VoltMirea (Контрольная работа №3).
+  Подход: Mobile First (только min-width медиазапросы).
+  Целевые контрольные ширины: 360px, 430px, 768px, 1024px, 1440px.
+*/
+
+@media (min-width: 430px) {
+  .hero-cta-row,
+  .cta-strip__btns,
+  .product-buy-bar__btns,
+  .promo-inline-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .promo-inline-row .field-input {
+    flex: 1 1 200px;
+  }
+
+  .cabinet-trigger-btn__label,
+  .chat-launcher__label {
+    display: inline;
+  }
+
+  .specs-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .featured-slider__slide {
+    flex: 0 0 calc((100% - 20px) / 2);
+  }
+
+  .products-grid,
+  .cards-grid-three,
+  .stats-four-grid,
+  .form-grid-two,
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .filters-stack .check-row,
+  .filters-stack .catalog-filters__count,
+  .filters-stack .btn-volt {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .quiz-banner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .quiz-options-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .quiz-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-header-wrap {
+    position: sticky;
+    top: 0;
+  }
+
+  .topbar {
+    padding-block: 8px;
+  }
+
+  .section-header-split,
+  .cta-strip,
+  .product-buy-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-sort-bar {
+    grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+    align-items: end;
+  }
+
+  .order-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-form__field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .footer-three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-col--brand {
+    grid-column: 1 / -1;
+  }
+
+  .chat-widget {
+    left: 24px;
+    bottom: 24px;
+  }
+
+  .volt-top-capsule {
+    right: 24px;
+    bottom: 24px;
+  }
+
+  .site-footer {
+    padding-bottom: 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .burger-btn {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    width: auto;
+    order: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+  }
+
+  .setup-builder__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr);
+    gap: 28px;
+  }
+
+  .hero-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr);
+    gap: 40px;
+  }
+
+  .cards-grid-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .featured-slider__slide {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+
+  .stats-four-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .catalog-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .catalog-filters {
+    position: sticky;
+    top: 132px;
+    order: 0;
+  }
+
+  .filters-stack {
+    grid-template-columns: 1fr;
+  }
+
+  .product-hero-grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 32px;
+  }
+
+  .order-two-col {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+  }
+
+  .order-info-col {
+    position: sticky;
+    top: 132px;
+  }
+
+  .map-split-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .footer-three-col {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr);
+    align-items: start;
+  }
+
+  .footer-col--brand {
+    grid-column: auto;
+  }
+
+  .footer-col--nav {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 1280px) {
+  .catalog-results .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .container {
+    width: min(100% - 48px, 1340px);
+  }
+}

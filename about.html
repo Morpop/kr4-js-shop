@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="О магазине GOLDAnaBAlKE: демо-зона техники в Москве, стандарты проверки, официальная гарантия, отзывы покупателей и частые вопросы.">
+  <title>О магазине — GOLDAnaBAlKE</title>
+  <script>document.documentElement.dataset.theme=localStorage.getItem('goldanabalke-theme')||'light';</script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/responsive.css?v=6">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main-content">Перейти к основному содержимому</a>
+
+  <header id="react-header" class="site-header-wrap"></header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="container section-block" aria-labelledby="about-title">
+      <div class="product-hero-grid">
+        <div>
+          <span class="eyebrow-tag">История и стандарты GOLDAnaBAlKE</span>
+          <h1 class="page-h1" id="about-title">Магазин техники, созданный вокруг удобного рабочего места</h1>
+          <p class="lead-paragraph">
+            Мы отбираем только те клавиатуры, мыши, мониторы и аудиоустройства, которыми пользуемся сами в ежедневной работе. Каждая партия проходит ручную предпродажную проверку в нашем магазине в Москве.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-volt btn-volt--primary" href="catalog.html">Смотреть устройства</a>
+            <a class="btn-volt btn-volt--outline" href="contacts.html">Адреса магазинов</a>
+          </div>
+        </div>
+
+        <figure class="framed-figure">
+          <picture>
+            <source media="(min-width: 1024px)" srcset="images/store-showroom-1200.jpg 1200w" sizes="560px">
+            <img
+              src="images/store-showroom-800.jpg"
+              srcset="images/store-showroom-480.jpg 480w, images/store-showroom-800.jpg 800w, images/store-showroom-1200.jpg 1200w"
+              sizes="(max-width: 1023px) 92vw, 560px"
+              alt="Команда специалистов GOLDAnaBAlKE тестирует ноутбуки и компьютерную периферию в зале магазина"
+              width="1200"
+              height="800"
+            >
+          </picture>
+          <figcaption>Демо-зона и стенд проверки техники GOLDAnaBAlKE на пр-те Вернадского, 78</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section-block" aria-labelledby="stats-title">
+      <h2 class="visually-hidden" id="stats-title">Ключевые показатели магазина</h2>
+      <div class="stats-four-grid">
+        <div class="stat-tile">
+          <strong>2 400+</strong>
+          <span>собранных рабочих и игровых комплектов для наших клиентов</span>
+        </div>
+        <div class="stat-tile">
+          <strong>24–36 мес.</strong>
+          <span>прямой гарантии с экспресс-заменой в собственном сервисе</span>
+        </div>
+        <div class="stat-tile">
+          <strong>30 минут</strong>
+          <span>готовность интернет-заказа к выдаче в магазине без очереди</span>
+        </div>
+        <div class="stat-tile">
+          <strong>0 битых пикселей</strong>
+          <span>бесплатная проверка матриц мониторов и ноутбуков при покупке</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section-block" aria-labelledby="why-title">
+      <div class="section-header-split">
+        <div>
+          <span class="eyebrow-tag">Преимущества сервиса</span>
+          <h2 class="section-h2" id="why-title">Почему покупатели выбирают GOLDAnaBAlKE</h2>
+        </div>
+        <a class="text-arrow-link" href="order.html">Перейти к оформлению заказа</a>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <h3>Открытая демо-зона</h3>
+          <p>Сравните тактильный отклик переключателей, посадку наушников и вес мышей вживую в зале магазина перед покупкой.</p>
+        </article>
+        <article class="pillar-card">
+          <h3>Честная прямая гарантия</h3>
+          <p>Сервисное обслуживание от 2 до 3 лет без сложных бюрократических проверок и с быстрой подменой устройства.</p>
+        </article>
+        <article class="pillar-card">
+          <h3>Инженерная экспертиза</h3>
+          <p>Специалисты магазина помогают подобрать совместимый кабель USB-C, док-станцию или настольный кронштейн под ваши задачи.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section-block section-block--last" aria-label="Отзывы и частые вопросы">
+      <div id="react-about-app"></div>
+    </section>
+  </main>
+
+  <footer id="react-footer" class="site-footer"></footer>
+  <div id="react-floating-widgets"></div>
+
+  <script src="js/vendor/react.production.min.js"></script>
+  <script src="js/vendor/react-dom.production.min.js"></script>
+  <script src="js/logic.js?v=6"></script>
+  <script src="js/components-shell.js?v=6"></script>
+  <script src="js/components-pages.js?v=6"></script>
+</body>
+</html>
