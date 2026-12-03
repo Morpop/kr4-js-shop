@@ -1,145 +1,97 @@
-// Получаем модальное окно по id. Оно есть только на главной странице,
-// а форма заявки - и в модальном окне, и на странице order.html.
-const orderDialog = document.getElementById('order-dialog');
+(function () {
+  'use strict';
 
-// Получаем форму заявки.
-const orderForm = document.getElementById('order-form');
+  const data = window.GOLDA_JS_PRACTICE;
+  if (!data) return;
 
-// Получаем сообщение об успешной отправке.
-const successMessage = document.getElementById('success-message');
-
-// Получаем блок с сообщением об успехе внутри модального окна.
-const dialogSuccess = document.getElementById('order-dialog-success');
-
-// Убираем признаки и тексты ошибок у всех полей формы.
-function clearErrors() {
-  orderForm.querySelectorAll('[aria-invalid]').forEach((field) => {
-    field.removeAttribute('aria-invalid');
-  });
-
-  orderForm.querySelectorAll('.order-form__error').forEach((error) => {
-    error.textContent = '';
-  });
-}
-
-// Проверяем одно поле: подсвечиваем его и пишем текст ошибки под ним.
-// Возвращаем true, если поле заполнено верно.
-function validateField(field) {
-  const error = document.getElementById(`${field.id}-error`);
-  const isValid = field.checkValidity();
-
-  if (isValid) {
-    field.removeAttribute('aria-invalid');
-  } else {
-    field.setAttribute('aria-invalid', 'true');
+  function formatProductPrice(amount, currency) {
+    const symbol = currency || data.currencySymbol;
+    const numericPrice = Math.max(0, Math.round(Number(amount) || 0));
+    const formattedDigits = String(numericPrice).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return formattedDigits + ' ' + symbol;
   }
 
-  // Текст ошибки связан с полем через aria-describedby,
-  // поэтому скринридер прочитает его вместе с названием поля.
-  if (error) {
-    error.textContent = isValid ? '' : field.dataset.error;
+  function calculateDiscountPrice(basePrice, discountPercent) {
+    const cleanPrice = Math.max(0, Number(basePrice) || 0);
+    const validPercent = discountPercent > 0 && discountPercent <= 90 ? Number(discountPercent) : 0;
+    const discountAmount = Math.round((cleanPrice * validPercent) / 100);
+    const finalPrice = cleanPrice - discountAmount;
+
+    return {
+      basePrice: cleanPrice,
+      discountPercent: validPercent,
+      discountAmount: discountAmount,
+      finalPrice: finalPrice,
+      hasDiscount: validPercent > 0 && discountAmount > 0
+    };
   }
 
-  return isValid;
-}
+  function getProductStatus(product, lowLimit) {
+    const limit = typeof lowLimit === 'number' ? lowLimit : data.lowStockLimit;
+    const available = Boolean(product && product.inStock) && Number(product.stockCount) > 0;
 
-// Проверяем, был ли клик внутри окна, а не по затемнённому фону вокруг него.
-function isClickInsideDialog(event) {
-  const rect = orderDialog.getBoundingClientRect();
-
-  return event.clientX >= rect.left && event.clientX <= rect.right
-    && event.clientY >= rect.top && event.clientY <= rect.bottom;
-}
-
-// В окне сообщение об успехе заменяет форму. Фокус переводим на сообщение,
-// иначе он остался бы на скрытой кнопке отправки.
-function showDialogSuccess() {
-  orderForm.hidden = true;
-  dialogSuccess.hidden = false;
-  successMessage.focus();
-}
-
-if (orderDialog) {
-  // Получаем все кнопки заказа в карточках товаров.
-  const orderButtons = document.querySelectorAll('.product-card__button');
-
-  // Получаем скрытое поле, в которое будет записан выбранный товар.
-  const selectedProductInput = document.getElementById('selected-product');
-
-  // Получаем место в окне, где показывается выбранный товар.
-  const dialogProduct = document.getElementById('order-dialog-product');
-
-  // Перебираем все кнопки «Заказать».
-  orderButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      // Получаем название товара из data-атрибута.
-      const productName = button.dataset.product;
-
-      // Записываем товар в скрытое поле формы и показываем его в окне.
-      selectedProductInput.value = productName;
-      dialogProduct.textContent = productName;
-
-      // Открываем модальное окно.
-      orderDialog.showModal();
-    });
-  });
-
-  // Закрываем модальное окно по кнопкам «Закрыть» и «Готово».
-  document.getElementById('close-order-dialog').addEventListener('click', () => {
-    orderDialog.close();
-  });
-
-  document.getElementById('order-dialog-done').addEventListener('click', () => {
-    orderDialog.close();
-  });
-
-  // Закрываем окно кликом по затемнённому фону.
-  orderDialog.addEventListener('click', (event) => {
-    if (event.target === orderDialog && !isClickInsideDialog(event)) {
-      orderDialog.close();
+    if (!available) {
+      return 'Нет в наличии (доступен предзаказ следующей партии)';
     }
+    if (product.stockCount <= limit) {
+      return 'Заканчивается на складе (осталось ' + product.stockCount + ' шт.)';
+    }
+    return 'В наличии в магазине (' + product.stockCount + ' шт.)';
+  }
+
+  function buildProductShortDescription(product) {
+    const priceInfo = calculateDiscountPrice(product.price, product.discountPercent);
+    const priceLabel = formatProductPrice(priceInfo.finalPrice);
+    const statusLabel = getProductStatus(product);
+    const freeDeliveryEligible = priceInfo.finalPrice >= data.freeDeliveryThreshold && product.inStock;
+    const deliveryNote = freeDeliveryEligible || data.hasSameDayPickup
+      ? 'бесплатный самовывоз за 30 минут'
+      : 'стандартная доставка';
+
+    return (
+      product.title +
+      ' [' + product.category + '] — ' +
+      priceLabel +
+      (priceInfo.hasDiscount ? ' (скидка −' + priceInfo.discountPercent + '%)' : '') +
+      ' · ' + statusLabel +
+      ' · ' + deliveryNote + '.'
+    );
+  }
+
+  const featured = data.featuredProduct;
+  const featuredDiscount = calculateDiscountPrice(featured.price, featured.discountPercent);
+  const featuredStatus = getProductStatus(featured);
+  const featuredSummary = buildProductShortDescription(featured);
+
+  console.log('=== GOLDAnaBAlKE: проверка JavaScript (КР №4) ===');
+  console.log('Магазин открыт сегодня:', data.isStoreOpenToday && data.hasSameDayPickup);
+  console.log('Объект флагманского товара:', featured);
+  console.log('Форматированная базовая цена:', formatProductPrice(featured.price));
+  console.log('Расчёт скидки:', featuredDiscount, '-> Итого:', formatProductPrice(featuredDiscount.finalPrice));
+  console.log('Статус наличия товара:', featuredStatus);
+  console.log('Краткое описание:', featuredSummary);
+
+  const summaryRows = data.catalogSamples.map(function (item) {
+    const calc = calculateDiscountPrice(item.price, item.discountPercent);
+    return {
+      Товар: item.title,
+      БазоваяЦена: formatProductPrice(item.price),
+      Скидка: calc.hasDiscount ? '-' + calc.discountPercent + '%' : '0%',
+      ИтоговаяЦена: formatProductPrice(calc.finalPrice),
+      Статус: getProductStatus(item)
+    };
   });
+  console.table(summaryRows);
 
-  // При любом закрытии окно возвращается к форме без старых ошибок.
-  orderDialog.addEventListener('close', () => {
-    orderForm.hidden = false;
-    dialogSuccess.hidden = true;
-    clearErrors();
-  });
-}
-
-// Обрабатываем отправку формы.
-orderForm.addEventListener('submit', (event) => {
-  // Отменяем стандартную отправку формы,
-  // потому что backend пока не подключён.
-  event.preventDefault();
-
-  // Проверяем встроенные HTML-ограничения у каждого поля.
-  const fields = Array.from(orderForm.elements).filter((element) => element.willValidate);
-  const invalidFields = fields.filter((field) => !validateField(field));
-
-  if (invalidFields.length > 0) {
-    // Переводим фокус на первое поле с ошибкой: скринридер прочитает
-    // его название и текст ошибки.
-    invalidFields[0].focus();
-    return;
+  const safeStatusNode = document.getElementById('js-safe-status');
+  if (safeStatusNode) {
+    safeStatusNode.textContent = 'Актуальное предложение дня: ' + featuredSummary;
   }
 
-  // Очищаем форму.
-  orderForm.reset();
-
-  // Показываем сообщение об успешной отправке и переводим на него фокус.
-  if (orderDialog) {
-    showDialogSuccess();
-  } else {
-    successMessage.hidden = false;
-    successMessage.focus();
-  }
-});
-
-// Когда пользователь исправляет поле с ошибкой, ошибка сразу исчезает.
-orderForm.addEventListener('input', (event) => {
-  if (event.target.hasAttribute('aria-invalid')) {
-    validateField(event.target);
-  }
-});
+  window.GOLDA_FUNCTIONS = {
+    formatProductPrice: formatProductPrice,
+    calculateDiscountPrice: calculateDiscountPrice,
+    getProductStatus: getProductStatus,
+    buildProductShortDescription: buildProductShortDescription
+  };
+})();
