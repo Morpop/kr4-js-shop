@@ -115,8 +115,7 @@
             h('img', {
               className: 'brand-link__logo',
               src: 'images/dexter-stencil.png',
-              alt: '',
-              'aria-hidden': 'true',
+              alt: 'Логотип магазина GOLDAnaBAlKE',
               width: 46,
               height: 46
             }),
@@ -223,8 +222,7 @@
             h('img', {
               className: 'footer-logo-row__graphic',
               src: 'images/dexter-stencil.png',
-              alt: '',
-              'aria-hidden': 'true',
+              alt: 'Логотип магазина GOLDAnaBAlKE',
               width: 50,
               height: 50
             }),
@@ -232,9 +230,6 @@
           ),
           h('p', { className: 'footer-slogan' },
             'Надёжная компьютерная техника и периферия для продуктивной работы, творчества и ярких побед.'
-          ),
-          h('p', { className: 'footer-copyright' },
-            '© 2026 Все права защищены'
           )
         ),
 
@@ -273,6 +268,10 @@
           h('address', { className: 'footer-address' },
             h('ul', { className: 'footer-contacts-list' },
               h('li', null,
+                h(Icon, { name: 'pin', className: 'footer-icon' }),
+                h('span', null, 'г. Москва, пр-т Вернадского, 78')
+              ),
+              h('li', null,
                 h(Icon, { name: 'phone', className: 'footer-icon' }),
                 h('a', { href: 'tel:+74952150778' }, '+7 (495) 215-07-78')
               ),
@@ -283,14 +282,15 @@
               h('li', null,
                 h(Icon, { name: 'mail', className: 'footer-icon' }),
                 h('a', { href: 'mailto:hello@goldanabalke.ru' }, 'hello@goldanabalke.ru')
-              ),
-              h('li', null,
-                h(Icon, { name: 'pin', className: 'footer-icon' }),
-                h('span', null, 'г. Москва, пр-т Вернадского, 78')
               )
             )
           ),
           h('div', { className: 'footer-social-row', 'aria-label': 'Быстрые каналы связи' },
+            h('a', {
+              className: 'social-pill',
+              href: 'contacts.html',
+              'aria-label': 'Перейти на страницу контактов и карты'
+            }, h(Icon, { name: 'pin' })),
             h('a', {
               className: 'social-pill',
               href: 'tel:+74952150778',
@@ -300,14 +300,12 @@
               className: 'social-pill',
               href: 'mailto:hello@goldanabalke.ru',
               'aria-label': 'Написать на электронную почту'
-            }, h(Icon, { name: 'mail' })),
-            h('a', {
-              className: 'social-pill',
-              href: 'contacts.html',
-              'aria-label': 'Перейти на страницу контактов и карты'
-            }, h(Icon, { name: 'pin' }))
+            }, h(Icon, { name: 'mail' }))
           )
         )
+      ),
+      h('div', { className: 'footer-bottom' },
+        h('p', { className: 'footer-copyright' }, '© 2026 Все права защищены')
       )
     );
   }
@@ -580,7 +578,7 @@
                 h('img', {
                   className: 'cabinet-item__img',
                   src: 'images/' + p.imageBase + '-480.jpg',
-                  alt: p.name,
+                  alt: p.imageAlt || p.name,
                   width: 84,
                   height: 58
                 }),
@@ -775,7 +773,7 @@
                       h('div', { className: 'compare-col-head' },
                         h('img', {
                           src: 'images/' + p.imageBase + '-480.jpg',
-                          alt: p.name,
+                          alt: p.imageAlt || p.name,
                           width: 110,
                           height: 74
                         }),
@@ -971,7 +969,7 @@
                 h('img', {
                   className: 'cabinet-item__img',
                   src: 'images/' + item.imageBase + '-480.jpg',
-                  alt: item.name,
+                  alt: item.imageAlt || item.name,
                   width: 96,
                   height: 64
                 }),
@@ -1112,7 +1110,7 @@
           h('div', { className: 'quick-product-preview' },
             h('img', {
               src: 'images/' + product.imageBase + '-480.jpg',
-              alt: product.name,
+              alt: product.imageAlt || product.name,
               width: 88,
               height: 60
             }),

@@ -5,6 +5,23 @@
 */
 
 @media (min-width: 430px) {
+  .burger-btn,
+  .nav-action-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .cabinet-trigger-btn {
+    min-height: 42px;
+    padding: 6px 12px;
+    border-radius: 12px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
   .hero-cta-row,
   .cta-strip__btns,
   .product-buy-bar__btns,
@@ -21,18 +38,126 @@
   .chat-launcher__label {
     display: inline;
   }
-
-  .specs-mini-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (min-width: 640px) {
+  .featured-slider__track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 6px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+
   .featured-slider__slide {
     flex: 0 0 calc((100% - 20px) / 2);
+    scroll-snap-align: start;
+  }
+
+  .featured-slider__bar {
+    display: flex;
   }
 
   .products-grid,
+  .quiz-results-grid {
+    gap: 20px;
+  }
+
+  .device-card__body {
+    padding: 18px;
+  }
+
+  .device-card__top {
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .device-card .badge-pill {
+    padding: 5px 11px;
+    font-size: 0.78rem;
+  }
+
+  .fav-heart-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .fav-heart-btn .ui-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .device-card__cat {
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+  }
+
+  .device-card__title {
+    font-size: 1.16rem;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .device-card__desc {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-bottom: 16px;
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+
+  .device-card__price-row {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .device-card__price {
+    font-size: 1.32rem;
+  }
+
+  .device-card__old {
+    font-size: 0.92rem;
+  }
+
+  .device-card__actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .device-card__actions .btn-volt--sm {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: 0.9rem;
+  }
+
+  .footer-three-col {
+    gap: 32px;
+  }
+
+  .footer-heading {
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+  }
+
+  .footer-nav-link,
+  .footer-contacts-list li {
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+
+  .footer-icon {
+    width: 18px;
+    height: 18px;
+    margin-top: 0;
+  }
+
   .cards-grid-three,
   .stats-four-grid,
   .form-grid-two,
@@ -53,6 +178,62 @@
 }
 
 @media (min-width: 768px) {
+  .burger-btn,
+  .nav-action-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cabinet-trigger-btn {
+    min-height: 44px;
+  }
+
+  .main-navbar__inner {
+    gap: 10px;
+    padding-block: 10px;
+  }
+
+  .brand-link {
+    gap: 12px;
+  }
+
+  .brand-link__logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-link__name {
+    font-size: 1.38rem;
+  }
+
+  .brand-link__sub,
+  .topbar__info {
+    display: block;
+  }
+
+  .catalog-sticky-bar {
+    position: static;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    margin-bottom: 16px;
+  }
+
+  .catalog-sticky-bar .filter-pills {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+
+  .catalog-sticky-bar .filter-pill {
+    min-height: 42px;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
   .quiz-banner {
     flex-direction: row;
     align-items: center;
@@ -70,11 +251,6 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-  }
-
-  .site-header-wrap {
-    position: sticky;
-    top: 0;
   }
 
   .topbar {

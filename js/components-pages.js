@@ -28,8 +28,8 @@
           className: 'device-card__img',
           src: 'images/' + item.imageBase + '-800.jpg',
           srcSet: 'images/' + item.imageBase + '-480.jpg 480w, images/' + item.imageBase + '-800.jpg 800w, images/' + item.imageBase + '-1200.jpg 1200w',
-          sizes: '(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 360px',
-          alt: item.imageAlt,
+          sizes: '(max-width: 1023px) 46vw, 360px',
+          alt: item.imageAlt || item.name,
           width: 800,
           height: 533,
           loading: 'lazy'
@@ -273,7 +273,7 @@
               return h('div', { key: p.id, className: 'setup-thumb-chip' },
                 h('img', {
                   src: 'images/' + p.imageBase + '-480.jpg',
-                  alt: p.shortName,
+                  alt: p.imageAlt || p.name,
                   width: 64,
                   height: 44
                 }),
@@ -505,7 +505,7 @@
     return h('div', { className: 'catalog-shell' },
       h(DeviceQuizApp, null),
 
-      h('div', { className: 'catalog-top-controls' },
+      h('div', { className: 'catalog-sticky-bar' },
         h('div', { className: 'filter-pills', role: 'group', 'aria-label': 'Категории каталога' },
           tabs.map(function (t) {
             var active = category === t.id;
@@ -522,8 +522,10 @@
             className: 'filter-pill filter-pill--accent',
             onClick: function () { store.openCompareModal(); }
           }, 'Сравнить выбранные (' + compare.length + ')') : null
-        ),
+        )
+      ),
 
+      h('div', { className: 'catalog-top-controls' },
         h('div', { className: 'search-sort-bar' },
           h('div', { className: 'field-box search-sort-bar__search' },
             h('label', { className: 'field-label', htmlFor: 'catalogSearchInput' }, 'Живой поиск по каталогу'),
@@ -674,7 +676,7 @@
               src: 'images/' + product.imageBase + '-800.jpg',
               srcSet: 'images/' + product.imageBase + '-480.jpg 480w, images/' + product.imageBase + '-800.jpg 800w, images/' + product.imageBase + '-1200.jpg 1200w',
               sizes: '(max-width: 1023px) 92vw, 580px',
-              alt: product.imageAlt,
+              alt: product.imageAlt || product.name,
               width: 1200,
               height: 800
             })
@@ -796,6 +798,21 @@
               }),
               h('span', null, item.label)
             );
+          })
+        )
+      ),
+
+      h('section', { className: 'related-products-section', 'aria-labelledby': 'related-products-title' },
+        h('div', { className: 'section-header-split' },
+          h('div', null,
+            h('span', { className: 'eyebrow-tag' }, 'Смотрите также'),
+            h('h2', { className: 'section-h2', id: 'related-products-title' }, 'Другие товары каталога')
+          ),
+          h('a', { className: 'btn-volt btn-volt--outline', href: 'catalog.html' }, 'Весь каталог')
+        ),
+        h('div', { className: 'products-grid' },
+          store.PRODUCTS.filter(function (p) { return p.id !== product.id; }).slice(0, 4).map(function (item) {
+            return h(ProductCard, { key: item.id, item: item, store: store });
           })
         )
       )
